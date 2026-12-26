@@ -1,13 +1,13 @@
 import type { NightPlan, ObservationRequest, PlanEntry } from "#exercise";
 
 export function pack(
-  ordered: readonly ObservationRequest[],
+  
   submitted: readonly ObservationRequest[],
   budgetMinutes: number,
 ): Omit<NightPlan, "policy"> {
   let usedMinutes = 0;
   const entries: PlanEntry[] = [];
-  for (const request of ordered) {
+  for (const request of ordered.filter((req) => req.altitudeDeg >= 20)) {
     if (usedMinutes + request.minutes > budgetMinutes) continue;
     entries.push({
       requestId: request.id,
